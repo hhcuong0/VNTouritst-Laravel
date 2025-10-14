@@ -12,7 +12,9 @@ class DestinationController extends Controller
      */
     public function index()
     {
-        return view('clients.destination');
+        return view('clients.destination', [
+            'title' => 'Điểm Đến'
+        ]);
     }
 
     /**

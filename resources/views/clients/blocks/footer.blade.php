@@ -1,101 +1,134 @@
-    <!-- Footer Start -->
-    <div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
-        <div class="container py-5">
-            <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-white mb-3">Company</h4>
-                    <a class="btn btn-link" href="">About Us</a>
-                    <a class="btn btn-link" href="">Contact Us</a>
-                    <a class="btn btn-link" href="">Privacy Policy</a>
-                    <a class="btn btn-link" href="">Terms & Condition</a>
-                    <a class="btn btn-link" href="">FAQs & Help</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-white mb-3">Contact</h4>
-                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>123 Street, New York, USA</p>
-                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+012 345 67890</p>
-                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@example.com</p>
-                    <div class="d-flex pt-2">
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-white mb-3">Gallery</h4>
-                    <div class="row g-2 pt-2">
-                        <div class="col-4">
-                            <img class="img-fluid bg-light p-1" src="img/package-1.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid bg-light p-1" src="img/package-2.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid bg-light p-1" src="img/package-3.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid bg-light p-1" src="img/package-2.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid bg-light p-1" src="img/package-3.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid bg-light p-1" src="img/package-1.jpg" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="text-white mb-3">Newsletter</h4>
-                    <p>Dolor amet sit justo amet elitr clita ipsum elitr est.</p>
-                    <div class="position-relative mx-auto" style="max-width: 400px;">
-                        <input class="form-control border-primary w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
-                        <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- footer area start -->
+<footer class="main-footer footer-two bgp-bottom bgc-black rel z-15 pt-100 pb-115" style="background-image: url({{ asset('clients/assets/images/backgrounds/footer-two.png') }}">
+    <div class="widget-area">
         <div class="container">
-            <div class="copyright">
-                <div class="row">
-                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                        &copy; <a class="border-bottom" href="#">Your Site Name</a>, All Right Reserved.
-
-                        <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
-                        Designed By <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a>
-                    </div>
-                    <div class="col-md-6 text-center text-md-end">
-                        <div class="footer-menu">
-                            <a href="">Home</a>
-                            <a href="">Cookies</a>
-                            <a href="">Help</a>
-                            <a href="">FQAs</a>
+            <div class="row row-cols-xxl-5 row-cols-xl-4 row-cols-md-3 row-cols-2">
+                <div class="col col-small" data-aos="fade-up" data-aos-duration="1500" data-aos-offset="50">
+                    <div class="footer-widget footer-text">
+                        <div class="footer-logo mb-40">
+                            <a href="{{ route('home') }}"><img src="{{ asset('clients/assets/images/logos/logo.png') }}" alt="Logo"></a>
                         </div>
+                        <div class="footer-map">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7839.309913319957!2d106.66348707559642!3d10.761053162021254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752ee4595019ad%3A0xf2a1b15c6af2c1a6!2sUniversity%20of%20Economics%20HCMC%20-%20Campus%20B!5e0!3m2!1sen!2sus!4v1758830330903!5m2!1sen!2sus" 
+                            style="border:0; width: 100%;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div class="col col-small" data-aos="fade-up" data-aos-delay="50" data-aos-duration="1500" data-aos-offset="50">
+                    <div class="footer-widget footer-links ms-sm-5">
+                        <div class="footer-title">
+                            <h5>Dịch vụ</h5>
+                        </div>
+                        <ul class="list-style-three">
+                            <li><a href="{{ route('tours') }}">Đặt tour</a></li>
+                            <li><a href="{{ route('tours') }}">Đặt vé</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col col-small" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1500" data-aos-offset="50">
+                    <div class="footer-widget footer-links ms-md-4">
+                        <div class="footer-title">
+                            <h5>Công ty</h5>
+                        </div>
+                        <ul class="list-style-three">
+                            <li><a href="{{ route('about') }}">Giới thiệu về công ty</a></li>
+                            <li><a href="{{ route('contact') }}">Việc làm và nghề nghiệp</a></li>
+                            <li><a href="{{ route('contact') }}">Liên hệ với chúng tôi</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col col-small" data-aos="fade-up" data-aos-delay="150" data-aos-duration="1500" data-aos-offset="50">
+                    <div class="footer-widget footer-links ms-lg-4">
+                        <div class="footer-title">
+                            <h5>Điểm đến</h5>
+                        </div>
+                        <ul class="list-style-three">
+                            <li><a href="{{ route('destination') }}">Miền Bắc</a></li>
+                            <li><a href="{{ route('destination') }}">Miền Trung</a></li>
+                            <li><a href="{{ route('destination') }}">Miền Nam</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col col-md-6 col-10 col-small" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1500" data-aos-offset="50">
+                    <div class="footer-widget footer-contact">
+                        <div class="footer-title">
+                            <h5>Liên hệ</h5>
+                        </div>
+                        <ul class="list-style-one">
+                            <li><i class="fal fa-map-marked-alt"></i> 259 Nguyễn Tri Phương, quận 10, TP. Hồ Chí Minh</li>
+                            <li><i class="fal fa-envelope"></i> <a
+                                    href="mailto:hhcuong03@gmail.com">hhcuong03@gmail.com</a></li>
+                            <li><i class="fal fa-phone-volume"></i> <a href="callto:+88012334588">+880 (123)
+                                    345 88</a></li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Footer End -->
+    <div class="footer-bottom bg-transparent pt-20 pb-5">
+        <div class="container">
+            <div class="row">
+               <div class="col-lg-5">
+                    <div class="copyright-text text-center text-lg-start">
+                        <p>@Copy 2024 <a href="\">VNTourist</a>, All rights reserved</p>
+                    </div>
+               </div>
+               <div class="col-lg-7 text-center text-lg-end">
+                   <ul class="footer-bottom-nav">
+                    <li><a href="{{ route('about') }}">Điều khoản</a></li>
+                    <li><a href="{{ route('about') }}">Chính sách bảo mật</a></li>
+                    <li><a href="{{ route('about') }}">Thông báo pháp lý</a></li>
+                    <li><a href="{{ route('about') }}">Khả năng truy cập</a></li>
+                   </ul>
+               </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- footer area end -->
 
+</div>
+<!--End pagewrapper-->
 
-    <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    @if(session('error'))
+        <script>
+            alert("{{ session('error') }}");
+        </script>
+    @endif
+    <!-- Jquery -->
+    <script src="{{asset('clients/assets/js/jquery-3.6.0.min.js')}}"></script>
+    <!-- Bootstrap -->
+    <script src="{{asset('clients/assets/js/bootstrap.min.js')}}"></script>
+    <!-- Appear Js -->
+    <script src="{{asset('clients/assets/js/appear.min.js')}}"></script>
+    <!-- Slick -->
+    <script src="{{asset('clients/assets/js/slick.min.js')}}"></script>
+    <!-- Magnific Popup -->
+    <script src="{{asset('clients/assets/js/jquery.magnific-popup.min.js')}}"></script>
+    <!-- Nice Select -->
+    <script src="{{asset('clients/assets/js/jquery.nice-select.min.js')}}"></script>
+    <!-- Image Loader -->
+    <script src="{{asset('clients/assets/js/imagesloaded.pkgd.min.js')}}"></script>
+    <!-- Skillbar -->
+    <script src="{{asset('clients/assets/js/skill.bars.jquery.min.js')}}"></script>
+    <!-- Jquery UI -->
+    <script src="{{asset('clients/assets/js/jquery-ui.min.js')}}"></script>
+    <!-- Isotope -->
+    <script src="{{asset('clients/assets/js/isotope.pkgd.min.js')}}"></script>
+    <!--  AOS Animation -->
+    <script src="{{asset('clients/assets/js/aos.js')}}"></script>
+    <!-- Custom script -->
+    <script src="{{asset('clients/assets/js/script.js')}}"></script>
+    {{-- jquery-toast  --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
+    {{-- paypal-payment  --}}
+    <script src="https://www.paypal.com/sdk/js?client-id={{ env('PAYPAL_SANDBOX_CLIENT_ID') }}"></script>
+    <!-- Custom script by Dev dien-->
+    <script src="{{asset('clients/assets/js/custom-js.js')}}"></script>
+    <script src="{{asset('clients/assets/js/jquery.datetimepicker.full.min.js')}}"></script>
 
-    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{ asset('clients/lib/wow/wow.min.js')}}"></script>
-    <script src="{{ asset('clients/lib/easing/easing.min.js')}}"></script>
-    <script src="{{ asset('clients/lib/waypoints/waypoints.min.js')}}"></script>
-    <script src="{{ asset('clients/lib/owlcarousel/owl.carousel.min.js')}}"></script>
-    <script src="{{ asset('clients/lib/tempusdominus/js/moment.min.js')}}"></script>
-    <script src="{{ asset('clients/lib/tempusdominus/js/moment-timezone.min.js')}}"></script>
-    <script src="{{ asset('clients/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js')}}"></script>
-
-    <!-- Template Javascript -->
-    <script src="{{ asset('clients/js/main.js')}}"></script>
 </body>
 
 </html>

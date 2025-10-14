@@ -1,85 +1,160 @@
 @include('clients.blocks.header')
 @include('clients.blocks.banner')
-<!-- Contact Start -->
-    <div class="container-xxl py-5">
-        <div class="container">
-            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
-                <h6 class="section-title bg-white text-center text-primary px-3">Contact Us</h6>
-                <h1 class="mb-5">Contact For Any Query</h1>
-            </div>
-            <div class="row g-4">
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <h5>Get In Touch</h5>
-                    <p class="mb-4">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos</p>
-                    <div class="d-flex align-items-center mb-4">
-                        <div class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary" style="width: 50px; height: 50px;">
-                            <i class="fa fa-map-marker-alt text-white"></i>
-                        </div>
-                        <div class="ms-3">
-                            <h5 class="text-primary">Office</h5>
-                            <p class="mb-0">123 Street, New York, USA</p>
-                        </div>
-                    </div>
-                    <div class="d-flex align-items-center mb-4">
-                        <div class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary" style="width: 50px; height: 50px;">
-                            <i class="fa fa-phone-alt text-white"></i>
-                        </div>
-                        <div class="ms-3">
-                            <h5 class="text-primary">Mobile</h5>
-                            <p class="mb-0">+012 345 67890</p>
+
+        <!-- Contact Info Area start -->
+        <section class="contact-info-area pt-100 rel z-1">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-4">
+                        <div class="contact-info-content mb-30 rmb-55" data-aos="fade-up" data-aos-duration="1500" data-aos-offset="50">
+                            <div class="section-title mb-30">
+                                <h2>Let’s Talk Our Expert Travel Guides</h2>
+                            </div>
+                            <p>Our dedicated support team is always ready to assist you with any questions or issues, offering prompt and personalized solutions to meet your needs.</p>
+                            <div class="features-team-box mt-40">
+                                <h6>85+ Expert Team member</h6>
+                                <div class="feature-authors">
+                                    <<img src="{{ asset('clients/assets/images/features/feature-author1.jpg')}}" alt="Author">
+                                    <<img src="{{ asset('clients/assets/images/features/feature-author2.jpg')}}" alt="Author">
+                                    <<img src="{{ asset('clients/assets/images/features/feature-author3.jpg')}}" alt="Author">
+                                    <<img src="{{ asset('clients/assets/images/features/feature-author4.jpg')}}" alt="Author">
+                                    <<img src="{{ asset('clients/assets/images/features/feature-author5.jpg')}}" alt="Author">
+                                    <<img src="{{ asset('clients/assets/images/features/feature-author6.jpg')}}" alt="Author">
+                                    <<img src="{{ asset('clients/assets/images/features/feature-author7.jpg')}}" alt="Author">
+                                    <span>+</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center">
-                        <div class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary" style="width: 50px; height: 50px;">
-                            <i class="fa fa-envelope-open text-white"></i>
-                        </div>
-                        <div class="ms-3">
-                            <h5 class="text-primary">Email</h5>
-                            <p class="mb-0">info@example.com</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <iframe class="position-relative rounded w-100 h-100"
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3001156.4288297426!2d-78.01371936852176!3d42.72876761954724!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4ccc4bf0f123a5a9%3A0xddcfc6c1de189567!2sNew%20York%2C%20USA!5e0!3m2!1sen!2sbd!4v1603794290143!5m2!1sen!2sbd"
-                        frameborder="0" style="min-height: 300px; border:0;" allowfullscreen="" aria-hidden="false"
-                        tabindex="0"></iframe>
-                </div>
-                <div class="col-lg-4 col-md-12 wow fadeInUp" data-wow-delay="0.5s">
-                    <form>
-                        <div class="row g-3">
+                    <div class="col-lg-8">
+                        <div class="row">
                             <div class="col-md-6">
-                                <div class="form-floating">
-                                    <input type="text" class="form-control" id="name" placeholder="Your Name">
-                                    <label for="name">Your Name</label>
+                                <div class="contact-info-item" data-aos="fade-up" data-aos-duration="1500" data-aos-offset="50" data-aos-delay="50">
+                                    <div class="icon"><i class="fas fa-envelope"></i></div>
+                                    <div class="content">
+                                        <h5>Need Help & Support</h5>
+                                        <div class="text"><i class="far fa-envelope"></i> <a href="mailto:support@gmail.com">support@gmail.com</a></div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="form-floating">
-                                    <input type="email" class="form-control" id="email" placeholder="Your Email">
-                                    <label for="email">Your Email</label>
+                                <div class="contact-info-item" data-aos="fade-up" data-aos-duration="1500" data-aos-offset="50" data-aos-delay="100">
+                                    <div class="icon"><i class="fas fa-phone"></i></div>
+                                    <div class="content">
+                                        <h5>Need Any Urgent</h5>
+                                        <div class="text"><i class="far fa-phone"></i> <a href="callto:+0001234588">+000 (123) 45 88</a></div>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-12">
-                                <div class="form-floating">
-                                    <input type="text" class="form-control" id="subject" placeholder="Subject">
-                                    <label for="subject">Subject</label>
+                            <div class="col-md-6">
+                                <div class="contact-info-item" data-aos="fade-up" data-aos-duration="1500" data-aos-offset="50" data-aos-delay="50">
+                                    <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                                    <div class="content">
+                                        <h5>New York Branch</h5>
+                                        <div class="text"><i class="fal fa-map-marker-alt"></i> 55 East 10th Street, New York, NY 10003, United States</div>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-12">
-                                <div class="form-floating">
-                                    <textarea class="form-control" placeholder="Leave a message here" id="message" style="height: 100px"></textarea>
-                                    <label for="message">Message</label>
+                            <div class="col-md-6">
+                                <div class="contact-info-item" data-aos="fade-up" data-aos-duration="1500" data-aos-offset="50" data-aos-delay="100">
+                                    <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                                    <div class="content">
+                                        <h5>Main Office Address</h5>
+                                        <div class="text"><i class="fal fa-map-marker-alt"></i> 55 East 10th Street, New York, NY 10003, United States</div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-12">
-                                <button class="btn btn-primary w-100 py-3" type="submit">Send Message</button>
                             </div>
                         </div>
-                    </form>
+                    </div>
                 </div>
             </div>
+        </section>
+        <!-- Contact Info Area end -->
+        
+        
+        <!-- Contact Form Area start -->
+        <section class="contact-form-area py-70 rel z-1">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-7">
+                        <div class="comment-form bgc-lighter z-1 rel mb-30 rmb-55">
+                            <form id="contactForm" class="contactForm" name="contactForm" action="https://webtendtheme.net/html/2024/ravelo/assets/php/form-process.php" method="post" data-aos="fade-left" data-aos-duration="1500" data-aos-offset="50">
+                                <div class="section-title">
+                                    <h2>Get In Touch</h2>
+                                </div>
+                                <p>Your email address will not be published. Required fields are marked *</p>
+                                <div class="row mt-35">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="name">Full Name</label>
+                                            <input type="text" id="name" name="name" class="form-control" placeholder="Randy J. Thomas" value="" required data-error="Please enter your Name">
+                                            <div class="help-block with-errors"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="phone_number">Phone Number</label>
+                                            <input type="text" id="phone_number" name="phone_number" class="form-control" placeholder="Phone" value="" required data-error="Please enter your Phone">
+                                            <div class="help-block with-errors"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="email">Email Address</label>
+                                            <input type="email" id="email" name="email" class="form-control" placeholder="enter email" value="" required data-error="Please enter your Email">
+                                            <div class="help-block with-errors"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="message">Your Message</label>
+                                            <textarea name="message" id="message" class="form-control" rows="5" placeholder="Message" required data-error="Please enter your Message"></textarea>
+                                            <div class="help-block with-errors"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group mb-0">
+                                           <ul class="radio-filter mb-25">
+                                                <li>
+                                                    <input class="form-check-input" type="radio" name="terms-condition" id="terms-condition">
+                                                    <label for="terms-condition">Save my name, email, and website in this browser for the next time I comment.</label>
+                                                </li>
+                                            </ul>
+                                            <button type="submit" class="theme-btn style-two">
+                                                <span data-hover="Send Comments">Send Comments</span>
+                                                <i class="fal fa-arrow-right"></i>
+                                            </button>
+                                            <div id="msgSubmit" class="hidden"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="contact-images-part" data-aos="fade-right" data-aos-duration="1500" data-aos-offset="50">
+                            <div class="row">
+                                <div class="col-12">
+                                    <<img src="{{ asset('clients/assets/images/contact/contact1.jpg')}}" alt="Contact">
+                                </div>
+                                <div class="col-6">
+                                    <<img src="{{ asset('clients/assets/images/contact/contact2.jpg')}}" alt="Contact">
+                                </div>
+                                <div class="col-6">
+                                    <<img src="{{ asset('clients/assets/images/contact/contact3.jpg')}}" alt="Contact">
+                                </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Contact Form Area end -->
+        
+        
+        <!-- Contact Map Start -->
+        <div class="contact-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1003460.806779421!2d105.44603169148883!3d10.75229553940025!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317529292e8d3dd1%3A0xf15f5aad773c112b!2zVGjDoG5oIHBo4buRIEjhu5MgQ2jDrSBNaW5oLCBI4buTIENow60gTWluaCwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1758837793376!5m2!1svi!2s" style="border:0; width: 100%;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
-    </div>
-    <!-- Contact End -->
-    @include('clients.blocks.footer')
+        <!-- Contact Map End -->
+@include('clients.blocks.footer')

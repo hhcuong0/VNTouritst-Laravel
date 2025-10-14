@@ -12,7 +12,7 @@ class ContactController extends Controller
      */
     public function index()
     {
-        return view('clients.contact');
+        return view('clients.contact', ['title' => 'Liên hệ']);
     }
 
     /**
