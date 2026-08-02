@@ -15,10 +15,7 @@ class Home extends Model
     public function getHomeTours()
     {
         // Lấy thông tin tour
-        $tours = DB::table($this->table)
-            ->where('availability', 1)
-            ->take(8)
-            ->get();
+        $tours = collect();
 
         foreach ($tours as $tour) {
             // Lấy danh sách hình ảnh thuộc về tour

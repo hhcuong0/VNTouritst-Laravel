@@ -1,46 +1,83 @@
 # ==============================
-# VNTourist Laravel - Render PHP Deployment (Frontend demo, no DB)
+# VNTourist Laravel - Render PHP Deployment
+# Frontend demo, no database
 # ==============================
 
 FROM php:8.2-apache
 
-# Cài đặt các thư viện cần thiết
+# Cài các thư viện hệ thống và PHP extensions
 RUN apt-get update && apt-get install -y \
-    libpng-dev libjpeg-dev libfreetype6-dev zip git unzip libonig-dev libxml2-dev curl \
-    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd
+    libpng-dev \
+    libjpeg62-turbo-dev \
+    libfreetype6-dev \
+    libonig-dev \
+    libxml2-dev \
+    zip \
+    unzip \
+    git \
+    curl \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install \
+        pdo_mysql \
+        mbstring \
+        exif \
+        pcntl \
+        bcmath \
+        gd \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
 
-# Cài composer
+# Cài Composer
 COPY --from=composer:2.6 /usr/bin/composer /usr/bin/composer
 
-# Làm việc trong thư mục gốc
+# Thư mục dự án
 WORKDIR /var/www/html
+
+# Copy toàn bộ source code
 COPY . .
 
 # Cài Laravel dependencies
-RUN composer install --no-dev --optimize-autoloader
+ENV COMPOSER_ALLOW_SUPERUSER=1
+RUN composer install \
+    --no-dev \
+    --no-interaction \
+    --prefer-dist \
+    --optimize-autoloader
 
-# ✅ Cấu hình Apache trỏ vào thư mục public
-RUN sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/public|' /etc/apache2/sites-available/000-default.conf
+# Trỏ Apache vào thư mục public của Laravel
+RUN sed -i \
+    's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/public|' \
+    /etc/apache2/sites-available/000-default.conf
 
-# ✅ Cho phép .htaccess hoạt động và bật rewrite
-RUN echo '<Directory /var/www/html/public>\n\
-    Options Indexes FollowSymLinks\n\
-    AllowOverride All\n\
-    Require all granted\n\
-</Directory>' > /etc/apache2/conf-available/laravel.conf && \
-    a2enconf laravel && a2enmod rewrite
+# Cho phép Laravel sử dụng .htaccess và Apache rewrite
+RUN printf '%s\n' \
+    '<Directory /var/www/html/public>' \
+    '    Options FollowSymLinks' \
+    '    AllowOverride All' \
+    '    Require all granted' \
+    '</Directory>' \
+    > /etc/apache2/conf-available/laravel.conf \
+    && a2enconf laravel \
+    && a2enmod rewrite
 
-# ✅ Đặt ServerName để tránh cảnh báo domain
+# Tránh cảnh báo ServerName
 RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf
 
-# ✅ Cấp quyền cần thiết
-RUN chmod -R 777 storage bootstrap/cache
+# Cấp quyền cho Laravel
+RUN mkdir -p storage/framework/cache \
+    storage/framework/sessions \
+    storage/framework/views \
+    storage/logs \
+    bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
 
-# ✅ Render dùng cổng động
-ENV APACHE_LISTEN_PORT=$PORT
-RUN sed -i "s/Listen 80/Listen ${PORT}/" /etc/apache2/ports.conf
+# Render sử dụng cổng 10000
+RUN sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
+    && sed -i 's/<VirtualHost \*:80>/<VirtualHost *:10000>/' \
+    /etc/apache2/sites-available/000-default.conf
 
-EXPOSE $PORT
+EXPOSE 10000
 
-# ✅ Khởi động Apache
+# Khởi động Apache
 CMD ["apache2-foreground"]
