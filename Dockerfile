@@ -38,45 +38,59 @@ COPY . .
 
 # Cài Laravel dependencies
 ENV COMPOSER_ALLOW_SUPERUSER=1
+
 RUN composer install \
     --no-dev \
     --no-interaction \
     --prefer-dist \
     --optimize-autoloader
 
-# Trỏ Apache vào thư mục public của Laravel
-RUN sed -i \
-    's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/public|' \
-    /etc/apache2/sites-available/000-default.conf
+# Bật Apache rewrite
+RUN a2enmod rewrite
 
-# Cho phép Laravel sử dụng .htaccess và Apache rewrite
+# Ghi đè cấu hình port Apache để chạy đúng trên Render
 RUN printf '%s\n' \
-    '<Directory /var/www/html/public>' \
-    '    Options FollowSymLinks' \
-    '    AllowOverride All' \
-    '    Require all granted' \
-    '</Directory>' \
-    > /etc/apache2/conf-available/laravel.conf \
-    && a2enconf laravel \
-    && a2enmod rewrite
+    'Listen 10000' \
+    > /etc/apache2/ports.conf
 
-# Tránh cảnh báo ServerName
-RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf
+# Ghi đè VirtualHost:
+# - chạy ở port 10000
+# - trỏ trực tiếp vào thư mục public của Laravel
+# - cho phép Laravel sử dụng .htaccess
+RUN printf '%s\n' \
+    '<VirtualHost *:10000>' \
+    '    ServerName localhost' \
+    '    DocumentRoot /var/www/html/public' \
+    '' \
+    '    <Directory /var/www/html/public>' \
+    '        Options FollowSymLinks' \
+    '        AllowOverride All' \
+    '        Require all granted' \
+    '        DirectoryIndex index.php' \
+    '    </Directory>' \
+    '' \
+    '    ErrorLog ${APACHE_LOG_DIR}/error.log' \
+    '    CustomLog ${APACHE_LOG_DIR}/access.log combined' \
+    '</VirtualHost>' \
+    > /etc/apache2/sites-available/000-default.conf
 
-# Cấp quyền cho Laravel
-RUN mkdir -p storage/framework/cache \
+# Tạo các thư mục Laravel cần để ghi cache, session và log
+RUN mkdir -p \
+    storage/framework/cache/data \
     storage/framework/sessions \
     storage/framework/views \
     storage/logs \
-    bootstrap/cache \
-    && chown -R www-data:www-data storage bootstrap/cache \
-    && chmod -R 775 storage bootstrap/cache
+    bootstrap/cache
 
-# Render sử dụng cổng 10000
-RUN sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
-    && sed -i 's/<VirtualHost \*:80>/<VirtualHost *:10000>/' \
-    /etc/apache2/sites-available/000-default.conf
+# Cấp quyền cho Apache
+RUN chown -R www-data:www-data \
+    /var/www/html/storage \
+    /var/www/html/bootstrap/cache \
+    && chmod -R 775 \
+    /var/www/html/storage \
+    /var/www/html/bootstrap/cache
 
+# Render Web Service sử dụng port 10000
 EXPOSE 10000
 
 # Khởi động Apache
